@@ -1,32 +1,4 @@
-# Generate a PDF containing the full corrected resume HTML code
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Preformatted
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib import colors
-from reportlab.lib.units import inch
-from reportlab.lib.pagesizes import A4
 
-# File path
-file_path = "/mnt/data/Arjun_Pujari_Resume_Code.pdf"
-doc = SimpleDocTemplate(file_path, pagesize=A4)
-
-elements = []
-
-styles = getSampleStyleSheet()
-code_style = ParagraphStyle(
-    'CodeStyle',
-    parent=styles['Normal'],
-    fontName='Courier',
-    fontSize=8,
-    leading=10,
-    textColor=colors.black
-)
-
-title_style = styles['Heading1']
-
-elements.append(Paragraph("Arjun Pujari - Resume HTML Code", title_style))
-elements.append(Spacer(1, 0.3 * inch))
-
-html_code = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
